@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Focus Marketing</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #071120;
+  --bg2: #0d1b2a;
+  --primary: #ffc107;
+  --primary-hover: #ffb300;
+  --white: #ffffff;
+  --muted: #a4afbd;
+  --border: rgba(255,255,255,0.08);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--white);
+  font-family: 'Alexandria', sans-serif;
+  letter-spacing:0;
+  word-spacing:0;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at top right, rgba(255,193,7,0.08), transparent 30%);
+  pointer-events: none;
+}
+
+.container {
+  width: min(1180px, 92%);
+  margin: auto;
+}
+
+section {
+  padding: 120px 0;
+}
+
+img {
+  width: 100%;
+  display: block;
+}
+
+.project-card img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+
+.logo img {
+  display:block;
+  width:78px;
+  height:auto;
+  object-fit:contain;
+}
+
+a {
+  text-decoration: none;
+}
+
+/* NAV */
+nav {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 999;
+  backdrop-filter: blur(18px);
+  background: rgba(7,17,32,0.82);
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+.nav-wrap {
+  height: 78px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  display:flex;
+  align-items:center;
+}
+
+.logo span {
+  color: var(--primary);
+}
+
+.nav-links {
+  display: flex;
+  gap: 38px;
+}
+
+.nav-links a {
+  color: var(--muted);
+  font-size: 14px;
+  transition: .3s;
+}
+
+.nav-links a:hover {
+  color: white;
+}
+
+.nav-btn {
+  background: var(--primary);
+  color: var(--bg);
+  padding: 14px 26px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+/* HERO */
+.hero {
+  min-height: 100vh;
+  display: grid;
+  direction: rtl;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 70px;
+}
+
+.hero-title {
+  font-family: 'Manrope', sans-serif;
+  font-weight:800;
+  font-size: clamp(34px, 4vw, 54px);
+  letter-spacing:-2px;
+  text-transform:none;
+  line-height: 1;
+  letter-spacing: -2px;
+  margin-bottom: 10px;
+}
+
+.hero-ar {
+  font-size: clamp(28px, 3vw, 40px);
+  line-height: 1.15;
+  font-weight: 700;
+  margin-bottom: 24px;
+}
+
+.hero-ar span {
+  color: var(--primary);
+}
+
+.hero-p {
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.95;
+  max-width: 540px;
+  margin-bottom: 40px;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 14px;
+  margin-bottom: 50px;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: var(--bg);
+  padding: 16px 32px;
+  border-radius: 12px;
+  font-weight: 700;
+}
+
+.btn-secondary {
+  border: 1px solid var(--border);
+  color: white;
+  padding: 16px 32px;
+  border-radius: 12px;
+}
+
+.hero-stats {
+  display: flex;
+  gap: 50px;
+}
+
+.hero-stats h3 {
+  font-family: 'Manrope', sans-serif;
+  font-size: 42px;
+  color: var(--primary);
+}
+
+.hero-stats p {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 5px;
+}
+
+.hero-card {
+  background: linear-gradient(180deg, #0e1d2f, #0a1624);
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 28px;
+  overflow: hidden;
+  padding: 30px;
+  box-shadow: 0 40px 100px rgba(0,0,0,0.45);
+}
+
+.dashboard {
+  height: 500px;
+  border-radius: 18px;
+  background: linear-gradient(180deg,#13263b,#09111c);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255,255,255,0.25);
+  font-size: 20px;
+}
+
+/* SECTION TITLE */
+.section-tag {
+  direction:rtl;
+  color: var(--primary);
+  font-size: 13px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 18px;
+}
+
+.section-title {
+  font-family: 'Alexandria', sans-serif;
+  letter-spacing:0;
+  word-spacing:0;
+  font-weight:700;
+  font-size: clamp(34px, 4vw, 52px);
+  line-height: .95;
+  letter-spacing: -3px;
+  margin-bottom: 14px;
+}
+
+.section-ar {
+  font-size: clamp(24px, 2.7vw, 34px);
+  line-height: 1.55;
+  color:#fff;
+  margin-bottom: 22px;
+  font-weight: 700;
+}
+
+.section-desc {
+  color: var(--muted);
+  text-align:center;
+  margin:auto;
+  line-height: 2;
+  font-size: 15px;
+  max-width: 620px;
+}
+
+/* SERVICES */
+.services-grid {
+  direction:rtl;
+  margin-top: 70px;
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 22px;
+}
+
+.service-card {
+  background: var(--bg2);
+  border: 1px solid rgba(255,255,255,0.05);
+  border-radius: 24px;
+  padding: 40px;
+  transition: .4s;
+}
+
+.service-card:hover {
+  transform: translateY(-8px);
+  border-color: rgba(255,193,7,0.25);
+}
+
+.service-number {
+  color: rgba(255,193,7,0.35);
+  margin-bottom: 24px;
+  font-size: 14px;
+}
+
+.service-title {
+  font-size: 24px;
+  margin-bottom: 14px;
+  font-weight: 700;
+}
+
+.service-desc {
+  color: var(--muted);
+  line-height: 2;
+  font-size: 15px;
+}
+
+/* PROJECTS */
+.projects {
+  background: var(--bg2);
+}
+
+.filter-btn {
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.14);
+  color: rgba(255,255,255,0.82);
+  padding: 14px 26px;
+  border-radius: 100px;
+  font-family: 'Alexandria', sans-serif;
+  letter-spacing:0;
+  word-spacing:0;
+  font-size: 14px;
+  cursor: pointer;
+  transition: .3s ease;
+}
+
+.filter-btn:hover {
+  border-color: var(--primary);
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+.filter-btn.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--bg);
+  font-weight: 700;
+}
+
+.projects-grid {
+  direction:ltr;
+  margin-top: 80px;
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 22px;
+}
+
+.social-label {
+  position:absolute;
+  top:14px;
+  left:14px;
+  z-index:3;
+  background:rgba(7,17,32,0.88);
+  border:1px solid rgba(255,255,255,0.08);
+  color:#fff;
+  padding:10px 14px;
+  border-radius:100px;
+  font-size:12px;
+  font-weight:600;
+  backdrop-filter:blur(10px);
+}
+
+.project-card {
+  overflow: hidden;
+  border-radius: 24px;
+  border: 1px solid rgba(255,255,255,0.06);
+  aspect-ratio: 4/5;
+  position: relative;
+  background: #122132;
+}
+
+.project-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: .6s;
+}
+
+.project-card:hover img {
+  transform: scale(1.06);
+}
+
+.project-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255,255,255,0.2);
+  font-size: 15px;
+}
+
+/* RESULTS */
+.results-grid {
+  margin-top: 70px;
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 24px;
+}
+
+.result-box {
+  background: var(--bg2);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 22px;
+  padding: 40px;
+  text-align: center;
+}
+
+.result-box h3 {
+  font-family: 'Manrope', sans-serif;
+  font-size: 54px;
+  color: var(--primary);
+  margin-bottom: 12px;
+}
+
+.result-box p {
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+/* TESTIMONIALS */
+.testimonials-grid {
+  direction:rtl;
+  margin-top: 80px;
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 22px;
+}
+
+.testimonial {
+  background: var(--bg2);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 24px;
+  padding: 36px;
+}
+
+.stars {
+  color: var(--primary);
+  margin-bottom: 20px;
+}
+
+.testimonial p {
+  color: var(--muted);
+  line-height: 2;
+  margin-bottom: 28px;
+}
+
+.client {
+  border-top: 1px solid rgba(255,255,255,0.06);
+  padding-top: 24px;
+}
+
+.client h4 {
+  margin-bottom: 6px;
+}
+
+.client span {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* CTA */
+.cta {
+  background: var(--primary);
+  border-radius: 34px;
+  padding: 90px 60px;
+  text-align: center;
+}
+
+.cta h2 {
+  color: var(--bg);
+  font-family: 'Manrope', sans-serif;
+  font-size: clamp(44px,5vw,72px);
+  line-height: .95;
+  margin-bottom: 16px;
+}
+
+.cta h3 {
+  color: var(--bg);
+  font-size: 34px;
+  margin-bottom: 20px;
+}
+
+.cta p {
+  color: rgba(7,17,32,0.7);
+  margin-bottom: 36px;
+}
+
+.cta a {
+  display: inline-block;
+  background: var(--bg);
+  color: white;
+  padding: 18px 38px;
+  border-radius: 14px;
+  font-weight: 700;
+}
+
+/* FOOTER */
+footer {
+  padding: 80px 0 40px;
+}
+
+.footer-wrap {
+  display: flex;
+  justify-content: space-between;
+  gap: 50px;
+  border-top: 1px solid rgba(255,255,255,0.05);
+  padding-top: 50px;
+}
+
+.footer-left p {
+  color: var(--muted);
+  max-width: 360px;
+  line-height: 2;
+  margin-top: 18px;
+}
+
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.footer-links a {
+  color: var(--muted);
+}
+
+.copy {
+  margin-top: 60px;
+  text-align: center;
+  color: rgba(255,255,255,0.3);
+}
+
+/* MOBILE */
+@media(max-width: 900px){
+  .hero,
+  .services-grid,
+  .projects-grid,
+  .results-grid,
+  .testimonials-grid,
+  .footer-wrap {
+    grid-template-columns: 1fr;
+    display: grid;
+  }
+
+  .hero {
+    padding-top: 120px;
+  }
+
+  .nav-links {
+    display: none;
+  }
+
+  .hero-card {
+    margin-top: 40px;
+  }
+
+  .hero-stats {
+    flex-wrap: wrap;
+  }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="container nav-wrap">
+    <div class="logo">
+  <img src="https://images.unsplash.com/photo-1611162616305-c69b3fa7fbe0?q=80&w=400&auto=format&fit=crop" alt="Focus Marketing Logo" style="width:78px;max-width:none;height:auto;object-fit:contain;display:block">
+</div>
+
+    <div class="nav-links">
+      <a href="#services">الخدمات</a>
+      <a href="#projects">أعمالنا</a>
+      <a href="#results">النتائج</a>
+      <a href="#testimonials">العملاء</a>
+    </div>
+
+    <a href="https://wa.me/971525032502" class="nav-btn">ابدأ مشروعك</a>
+  </div>
+</nav>
+
+<section>
+  <div class="container hero">
+
+    <div style="direction:rtl;text-align:right">
+      <div class="hero-title">Focus</div>
+<div style="font-size:14px;color:#ffc107;font-weight:600;letter-spacing:4px;margin-top:10px">MARKETING</div>
+
+      <h1 class="hero-ar">
+        نبني حضورك الرقمي
+        <br>
+        <span>باحترافية ونتائج حقيقية</span>
+      </h1>
+
+      <p class="hero-p">
+        وكالة تسويق رقمي متخصصة في بناء العلامات التجارية، إدارة السوشيال ميديا، وتصميم حملات إعلانية تحقق نمو حقيقي وقابل للقياس.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#projects" class="btn-primary">شوف أعمالنا</a>
+        <a href="#services" class="btn-secondary">اعرف أكتر</a>
+      </div>
+
+      <div class="hero-stats">
+        <div>
+          <h3>+120</h3>
+          <p>عميل راضي</p>
+        </div>
+
+        <div>
+          <h3>3M+</h3>
+          <p>مشاهدات ومتابعين</p>
+        </div>
+
+        <div>
+          <h3>98%</h3>
+          <p>نسبة رضا العملاء</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-card">
+      <div class="dashboard" style="padding:0;overflow:hidden">
+        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=1200&auto=format&fit=crop" alt="Marketing Dashboard">
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section id="services">
+  <div class="container">
+
+    <div class="section-tag">Services</div>
+    <h2 class="section-title">What We Do</h2>
+    <h3 class="section-ar">كل اللي يحتاجه البراند في مكان واحد</h3>
+    <p class="section-desc">
+      نساعد الشركات والعلامات التجارية على بناء حضور رقمي قوي من خلال حلول تسويقية حديثة، محتوى احترافي، واستراتيجيات مدروسة تحقق نتائج فعلية.
+    </p>
+
+    <div class="services-grid">
+
+      <div class="service-card">
+        <div class="service-number">01</div>
+        <div class="service-title">إدارة السوشيال ميديا</div>
+        <div class="service-desc">
+          إدارة احترافية كاملة لحسابات التواصل الاجتماعي وصناعة محتوى يعبّر عن هوية البراند.
+        </div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-number">02</div>
+        <div class="service-title">تصميم المحتوى البصري</div>
+        <div class="service-desc">
+          تصميمات احترافية تعكس شخصية البراند وتخطف انتباه الجمهور بطريقة حديثة.
+        </div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-number">03</div>
+        <div class="service-title">الإعلانات الممولة</div>
+        <div class="service-desc">
+          حملات إعلانية مدروسة على مختلف المنصات لتحقيق أعلى عائد ممكن.
+        </div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-number">04</div>
+        <div class="service-title">تقارير وتحليلات الأداء</div>
+        <div class="service-desc">
+          متابعة مستمرة وتحليل شامل للأرقام لمساعدتك على اتخاذ قرارات تسويقية أذكى.
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="projects" class="projects">
+  <div class="container">
+
+    <div style="text-align:center;max-width:720px;margin:auto">
+      <div class="section-tag">Selected Work</div>
+      <h2 class="section-title">أعمالنا</h2>
+      <h3 class="section-ar">
+        مشاريع نشتغل عليها بشغف
+        <br>
+        ونركز فيها على الجودة والنتائج
+      </h3>
+    </div>
+
+    <div style="display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:40px;margin-bottom:70px">
+
+      <button class="filter-btn active" data-filter="all">الكل</button>
+      <button class="filter-btn" data-filter="social">السوشيال ميديا</button>
+      <button class="filter-btn" data-filter="branding">الهوية البصرية</button>
+      <button class="filter-btn" data-filter="content">تصميم المحتوى</button>
+      <button class="filter-btn" data-filter="motion">موشن جرافيك</button>
+      <button class="filter-btn" data-filter="seo">SEO</button>
+      <button class="filter-btn" data-filter="ads">Google Ads</button>
+
+    </div>
+
+    <div class="projects-grid" id="projectsGrid">
+
+      <div class="project-card social-item" data-category="social"><div class="social-label">Instagram</div><img src="1.png" alt="Instagram Design 1" loading="lazy"></div>
+
+      <div class="project-card social-item" data-category="social"><div class="social-label">Instagram</div><img src="35d3e1f4-fcfa-4bba-8060-b56f25f2592b.png" alt="Instagram Design 2" loading="lazy"></div>
+
+      <div class="project-card social-item" data-category="social"><div class="social-label">Instagram</div><img src="052201ff-c852-41d0-b28b-95eca599aa4f.png" alt="Instagram Design 3" loading="lazy"></div>
+
+      <div class="project-card social-item" data-category="social"><div class="social-label">Facebook</div><img src="https://images.unsplash.com/photo-1520607162513-77705c0f0d4a?q=80&w=1200&auto=format&fit=crop" alt="Facebook Ads"></div>
+
+      <div class="project-card social-item" data-category="social"><div class="social-label">Facebook</div><img src="https://images.unsplash.com/photo-1557838923-2985c318be48?q=80&w=1200&auto=format&fit=crop" alt="Facebook Campaign"></div>
+
+      <div class="project-card social-item" data-category="social"><div class="social-label">Facebook</div><img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=1200&auto=format&fit=crop" alt="Facebook Content"></div>
+
+      <div class="project-card social-item" data-category="social"><div class="social-label">TikTok</div><img src="https://images.unsplash.com/photo-1545239351-1141bd82e8a6?q=80&w=1200&auto=format&fit=crop" alt="TikTok Video"></div>
+
+      <div class="project-card social-item" data-category="social"><div class="social-label">TikTok</div><img src="https://images.unsplash.com/photo-1516321497487-e288fb19713f?q=80&w=1200&auto=format&fit=crop" alt="TikTok Reels"></div>
+
+      <div class="project-card social-item" data-category="social"><div class="social-label">TikTok</div><img src="https://images.unsplash.com/photo-1496171367470-9ed9a91ea931?q=80&w=1200&auto=format&fit=crop" alt="TikTok Marketing"></div>
+
+      <div class="project-card" data-category="branding"><img src="https://images.unsplash.com/photo-1559028012-481c04fa702d?q=80&w=1200&auto=format&fit=crop" alt="Brand Identity"></div>
+
+      <div class="project-card" data-category="branding"><img src="https://images.unsplash.com/photo-1626785774573-4b799315345d?q=80&w=1200&auto=format&fit=crop" alt="Branding"></div>
+
+      <div class="project-card" data-category="content"><img src="https://images.unsplash.com/photo-1496171367470-9ed9a91ea931?q=80&w=1200&auto=format&fit=crop" alt="Content Design"></div>
+
+      <div class="project-card" data-category="content"><img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=1200&auto=format&fit=crop" alt="Creative Content"></div>
+
+      <div class="project-card" data-category="motion"><img src="https://images.unsplash.com/photo-1572044162444-ad60f128bdea?q=80&w=1200&auto=format&fit=crop" alt="Motion Graphics"></div>
+
+      <div class="project-card" data-category="motion"><img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?q=80&w=1200&auto=format&fit=crop" alt="Video Editing"></div>
+
+      <div class="project-card" data-category="seo"><img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=1200&auto=format&fit=crop" alt="SEO Dashboard"></div>
+
+      <div class="project-card" data-category="seo"><img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=1200&auto=format&fit=crop" alt="Google Search Console"></div>
+
+      <div class="project-card" data-category="seo"><img src="https://images.unsplash.com/photo-1552664730-d307ca884978?q=80&w=1200&auto=format&fit=crop" alt="SEO Results"></div>
+
+      <div class="project-card" data-category="ads"><img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?q=80&w=1200&auto=format&fit=crop" alt="Google Ads"></div>
+
+      <div class="project-card" data-category="ads"><img src="https://images.unsplash.com/photo-1520607162513-77705c0f0d4a?q=80&w=1200&auto=format&fit=crop" alt="Facebook Ads"></div>
+
+      <div class="project-card" data-category="ads"><img src="https://images.unsplash.com/photo-1557838923-2985c318be48?q=80&w=1200&auto=format&fit=crop" alt="Ads Results"></div>
+
+    </div>
+  </div>
+</section>
+
+<section id="results">
+  <div class="container">
+
+    <div class="section-tag">Results</div>
+    <h2 class="section-title">Results That Matter</h2>
+    <h3 class="section-ar">الأرقام تتحدث عن نفسها</h3>
+
+    <div class="results-grid">
+
+      <div class="result-box">
+        <h3>120+</h3>
+        <p>عميل في مجالات مختلفة</p>
+      </div>
+
+      <div class="result-box">
+        <h3>3M+</h3>
+        <p>وصول ومتابعين حقيقيين</p>
+      </div>
+
+      <div class="result-box">
+        <h3>340%</h3>
+        <p>متوسط نمو الحملات</p>
+      </div>
+
+      <div class="result-box">
+        <h3>98%</h3>
+        <p>رضا العملاء عن الخدمة</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="testimonials">
+  <div class="container">
+
+    <div class="section-tag">Testimonials</div>
+    <h2 class="section-title">Client Feedback</h2>
+    <h3 class="section-ar">بيقولوا عنا إيه؟</h3>
+
+    <p class="section-desc">
+      ثقة عملائنا هي أكبر دليل على جودة شغلنا والنتائج اللي بنحققها يوم بعد يوم.
+    </p>
+
+    <div class="testimonials-grid">
+
+      <div class="testimonial">
+        <div class="stars">★★★★★</div>
+        <p>
+          الشغل معاهم فرق جدًا في شكل البراند على السوشيال ميديا، والتنظيم والمتابعة كانوا ممتازين.
+        </p>
+
+        <div class="client">
+          <h4>أحمد خالد</h4>
+          <span>Founder — Elite Gym</span>
+        </div>
+      </div>
+
+      <div class="testimonial">
+        <div class="stars">★★★★★</div>
+        <p>
+          حققنا نتائج ممتازة في الحملات الإعلانية خلال وقت قصير، والفريق متعاون جدًا.
+        </p>
+
+        <div class="client">
+          <h4>محمد عادل</h4>
+          <span>CEO — Moda Fashion</span>
+        </div>
+      </div>
+
+      <div class="testimonial">
+        <div class="stars">★★★★★</div>
+        <p>
+          من أفضل شركات التسويق اللي اشتغلنا معاها من ناحية الجودة والالتزام والنتائج.
+        </p>
+
+        <div class="client">
+          <h4>سارة علي</h4>
+          <span>Marketing Manager — Café Noir</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="cta">
+      <h2>Let's Build<br>Something Great</h2>
+      <h3>خلي البراند بتاعك الخطوة الجاية</h3>
+      <p>
+        تواصل معنا الآن واحصل على استشارة مجانية لمشروعك.
+      </p>
+
+      <a href="https://wa.me/971525032502">ابدأ مشروعك الآن</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+
+    <div class="footer-wrap">
+
+      <div class="footer-left">
+        <div class="logo">
+  <img src="https://i.ibb.co/0jq0L0V/focus-logo.png" alt="Focus Marketing Logo" style="width:78px;max-width:none;height:auto;object-fit:contain;display:block">
+</div>
+
+        <p>
+          وكالة تسويق رقمي متخصصة في بناء العلامات التجارية وتحقيق نتائج حقيقية وقابلة للقياس.
+        </p>
+      </div>
+
+      <div class="footer-links">
+        <a href="#services">الخدمات</a>
+        <a href="#projects">أعمالنا</a>
+        <a href="#results">النتائج</a>
+      </div>
+
+      <div class="footer-links">
+        <a href="https://www.instagram.com/focus.pr0o/">Instagram</a>
+        <a href="https://www.facebook.com/focus.pr0o/">Facebook</a>
+        <a href="https://wa.me/971525032502">WhatsApp</a>
+      </div>
+
+    </div>
+
+    <div class="copy">
+      © 2026 Focus Marketing — All Rights Reserved.
+    </div>
+
+  </div>
+</footer>
+
+<script>
+const filterButtons = document.querySelectorAll('.filter-btn');
+const projectCards = document.querySelectorAll('.project-card');
+
+filterButtons.forEach(button => {
+  button.addEventListener('click', () => {
+
+    filterButtons.forEach(btn => btn.classList.remove('active'));
+    button.classList.add('active');
+
+    const filter = button.getAttribute('data-filter');
+
+    projectCards.forEach(card => {
+      const category = card.getAttribute('data-category');
+
+      if(filter === 'all' || category === filter){
+        card.style.display = 'block';
+        setTimeout(() => {
+          card.style.opacity = '1';
+          card.style.transform = 'scale(1)';
+        }, 100);
+      } else {
+        card.style.opacity = '0';
+        card.style.transform = 'scale(.95)';
+        setTimeout(() => {
+          card.style.display = 'none';
+        }, 250);
+      }
+    });
+  });
+});
+</script>
+
+</body>
+</html>
